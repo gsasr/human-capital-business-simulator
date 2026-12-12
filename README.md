@@ -1,5 +1,5 @@
 # Human Capital Business Simulator
-Gabriel Santa Rosa · Applied AI Portfolio · Fase 9
+Gabriel Santa Rosa · Applied AI Portfolio
 
 [Português](#português) · [English](#english)
 

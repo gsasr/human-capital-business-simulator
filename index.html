@@ -145,7 +145,35 @@ function init() {
 function table(id,heads,rows,active=-1){
  el(id).innerHTML='<thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr'+(i===active?' class="selected"':'')+'>'+row.map((v,j)=>j===0?'<th scope="row">'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
 }
+// Hold program costs fixed while varying delivery of the assumed productivity gain.
+function renderStress() {
+ const pt=locale==='pt', tr=TEXT[locale];
+ let box=el('stressBox');
+ if(!box){
+   box=document.createElement('div');
+   box.id='stressBox';
+   box.innerHTML='<h3 id="stressTitle"></h3><p id="stressNote" class="small"></p><div class="tablebox" role="region" tabindex="0" aria-labelledby="stressTitle"><table id="stress"></table></div><p id="stressResult"></p>';
+   el('gridHelp').after(box);
+ }
+ const gains=[...new Set([Math.max(0,policy.productivity-3),policy.productivity,Math.min(30,policy.productivity+3)])];
+ const markets=Object.keys(MARKET), target=Number(el('goal').value);
+ let passes=0, worst=Infinity;
+ const rows=gains.map(g=>[fmt(g,1)+'%',...markets.map(m=>{
+   const base=simulate(a,PRESETS.baseline,m).totals;
+   const plan=simulate(a,{...policy,productivity:g},m).totals;
+   const change=plan.profit-base.profit;
+   const pass=change>0.005 && plan.served*100>=target*plan.demand;
+   if(pass)passes++;
+   worst=Math.min(worst,change);
+   return signed(change,cash)+' · '+pct(plan.coverage)+(pass?(pt?' · atende':' · meets both'):'');
+ })]);
+ el('stressTitle').textContent=pt?'O plano resiste a uma mudança de demanda?':'Does the plan withstand a demand shift?';
+ el('stressNote').textContent=pt?'Variação no resultado anual frente à base do mesmo mercado e percentual de pedidos atendidos. Variamos o ganho em até 3 pontos percentuais, entre 0% e 30%, mantendo o custo do plano. A linha destacada usa o ganho informado.':'Annual profit change vs. the same market baseline and orders served. Gain shifts by up to 3 percentage points within 0–30%, holding plan costs fixed. Highlighted row uses the selected gain.';
+ table('stress',[pt?'Ganho':'Gain',...markets.map(m=>tr[m])],rows,gains.indexOf(policy.productivity));
+ el('stressResult').textContent=passes+' / '+(gains.length*markets.length)+(pt?' combinações melhoram o resultado e atingem a meta de ':' combinations improve profit and meet the target of ')+target+'%. '+(pt?'Pior variação do resultado: ':'Worst profit change: ')+signed(worst,cash)+(pt?'. Os cenários não têm probabilidades atribuídas.':'. No probabilities assigned.');
+}
 function renderThreshold() {
+ renderStress();
  const pt=locale==='pt';
  const hit=serviceThreshold(a,policy,condition,Number(el('goal').value));
  el('goalTitle').textContent=pt?'Qual ganho de produtividade supera a base?':'What productivity gain beats the baseline?';

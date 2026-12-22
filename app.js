@@ -43,7 +43,21 @@ function init() {
 function table(id,heads,rows,active=-1){
  el(id).innerHTML='<thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr'+(i===active?' class="selected"':'')+'>'+row.map((v,j)=>j===0?'<th scope="row">'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
 }
+function renderThreshold() {
+ const pt=locale==='pt';
+ const hit=serviceThreshold(a,policy,condition,Number(el('goal').value));
+ el('goalTitle').textContent=pt?'Qual ganho de produtividade supera a base?':'What productivity gain beats the baseline?';
+ el('goalLabel').textContent=pt?'Atendimento mínimo em 12 meses (%)':'Minimum service over 12 months (%)';
+ el('minimum').textContent=hit
+   ? (pt?'Primeiro ganho viável de ':'First feasible gain of ')+hit.gain+'% · '+pct(hit.coverage)+(pt?' de atendimento · ':' served · ')+signed(hit.delta,cash)+(pt?' de resultado frente à base.':' in profit vs. baseline.')
+   : (pt?'Nenhum ganho testado cumpre a meta e melhora o resultado.':'No tested gain meets the target and raises profit.');
+ el('gridHelp').textContent=pt?
+ 'Varia apenas o ganho de produtividade do último plano simulado, de 0% a 30% em passos de 1 ponto percentual. O custo do programa fica fixo. A meta usa valores sem arredondamento. É um teste de premissas, sem alterar o plano.':
+ 'Only productivity varies in the last simulated plan, from 0% to 30% in one percentage point steps. Program cost stays fixed. The target uses unrounded service. This sensitivity test leaves the plan unchanged.';
+}
+el('goal').addEventListener('change',renderThreshold);
 function render(){
+ renderThreshold();
  const tr=TEXT[locale], base=simulate(a,PRESETS.baseline,condition), plan=simulate(a,policy,condition);
  results={base,plan};
  const b=base.totals,p=plan.totals,change=bridge(base,plan);
@@ -61,7 +75,7 @@ function read(group,keys){return Object.fromEntries(keys.map(([k])=>[k,el(group+
 el('preset').addEventListener('change',e=>{selected=e.target.value;policy={...PRESETS[selected]};makeFields('policy',keysP,policy);el('error').textContent='';el('controls').requestSubmit();});
 el('market').addEventListener('change',()=>el('controls').requestSubmit());
 el('controls').addEventListener('submit',e=>{e.preventDefault();try{const x=read('common',keysA),y=read('policy',keysP),key=el('market').value;simulate(x,y,key);a=x;policy=y;condition=key;el('error').textContent='';render();}catch{el('error').textContent=TEXT[locale].error;}});
-el('reset').addEventListener('click',()=>{selected='retention';condition='base';a={...BASE};policy={...PRESETS[selected]};el('error').textContent='';init();});
+el('reset').addEventListener('click',()=>{el('goal').value='98';selected='retention';condition='base';a={...BASE};policy={...PRESETS[selected]};el('error').textContent='';init();});
 el('lang').addEventListener('click',()=>{const f=el('controls');if(f.checkValidity())f.requestSubmit();locale=locale==='pt'?'en':'pt';el('error').textContent='';init();});
 el('export').addEventListener('click',()=>{
  const fields=Object.keys(results.plan.rows[0]);

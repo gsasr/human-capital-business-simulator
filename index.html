@@ -1,11 +1,28 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Human Capital Business Simulator</title><meta name="description" content="Simulador autoral de decisões de força de trabalho com dados fictícios."><style>
-:root{color-scheme:light;--ink:#152d34;--muted:#475e64;--tile:#fff;--bg:#f1f6f5;--accent:#006858;--lime:#d8f5a4;--line:#cbdcd9;--neg:#a23525;font-family:system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}button,input,select{font:inherit}button,select{cursor:pointer}header{background:#0d3136;color:white}.wrap{width:min(1120px,calc(100% - 2rem));margin:auto}.identity{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.05rem 0;border-bottom:1px solid #59817f}.identity strong{font-size:.94rem}.hero{padding:2.1rem 0 2.8rem;max-width:56rem}.kicker{color:var(--lime);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(2.15rem,6vw,4.1rem);line-height:1.02;margin:.45rem 0 .85rem;letter-spacing:-.045em;overflow-wrap:anywhere}.hero p{color:#cee4e2;max-width:48rem;margin:0}.tag{display:inline-block;background:#25494d;color:#e7f5ef;border-radius:2rem;padding:.25rem .75rem;font-size:.86rem;margin-top:1rem}main{padding:1.35rem 0 2.6rem}.layout{display:grid;grid-template-columns:minmax(235px, .74fr) minmax(0,1.75fr);gap:1.16rem;align-items:start}.panel{background:var(--tile);border:1px solid var(--line);border-radius:1rem;padding:1.12rem;margin:0 0 1rem}.panel h2{font-size:1.3rem;margin:0 0 .45rem;letter-spacing:-.02em}.panel h3{font-size:1rem;margin:.8rem 0 .25rem}p{margin:.4rem 0 .85rem}.small{font-size:.88rem;color:var(--muted)}label{display:block;font-size:.91rem;font-weight:650;margin:.58rem 0 .2rem}select,input{width:100%;background:white;color:var(--ink);border:1px solid #748c8a;border-radius:.45rem;padding:.48rem .54rem;min-height:42px}button{border:1px solid var(--accent);border-radius:.5rem;background:var(--accent);color:white;min-height:44px;padding:.45rem .8rem;font-weight:650}.quiet{color:var(--accent);background:white}.locale{background:none;border-color:#93b0aa;color:white;min-width:54px}.row{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .65rem}.controls label{min-height:2.65rem}fieldset{border:0;padding:0;margin:0;min-inline-size:0}legend{padding:0;margin-top:1rem;font-weight:750}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.75rem 0}.kpi{background:#e8f3ef;border-radius:.6rem;padding:.6rem;min-width:0}.kpi span,.kpi strong{display:block;overflow-wrap:anywhere}.kpi span{font-size:.84rem;color:var(--muted)}.kpi strong{font-size:clamp(1rem,2.6vw,1.45rem);font-variant-numeric:tabular-nums}.bar{display:grid;grid-template-columns:minmax(83px,1fr) 2fr auto;gap:.5rem;align-items:center;margin:.5rem 0;font-size:.85rem}.bar .track{height:14px;background:#edfaf5;border-radius:4px;overflow:hidden;display:flex;align-items:center}.bar i{display:block;height:100%;background:#137a68;border-radius:4px}.bar i.neg{background:#b84834}.good{color:#006858}.bad{color:var(--neg)}.tablebox{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:right;padding:.45rem;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left}tr.selected{background:#e9f3ef}summary{cursor:pointer;font-weight:700}footer{border-top:1px solid var(--line);padding:1rem 0 2rem;color:var(--muted);font-size:.9rem}#error{color:var(--neg);margin:.5rem 0}:focus-visible{outline:3px solid #09826d;outline-offset:3px}
+:root{color-scheme:light;--ink:#10233d;--muted:#475e70;--tile:#fff;--bg:#f5f8fa;--accent:#006961;--lime:#a1ebdc;--line:#d5e1e5;--neg:#a23525;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}button,input,select{font:inherit}button,select{cursor:pointer}header{background:#0c2038;color:white}.wrap{width:min(1120px,calc(100% - 2rem));margin:auto}.identity{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.05rem 0;border-bottom:1px solid #59817f}.identity strong{font-size:.94rem}.hero{padding:2.1rem 0 2.8rem;max-width:56rem}.kicker{color:var(--lime);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(2.15rem,6vw,4.1rem);line-height:1.02;margin:.45rem 0 .85rem;letter-spacing:-.045em;overflow-wrap:anywhere}.hero p{color:#cee4e2;max-width:48rem;margin:0}.tag{display:inline-block;background:#25494d;color:#e7f5ef;border-radius:2rem;padding:.25rem .75rem;font-size:.86rem;margin-top:1rem}main{padding:1.35rem 0 2.6rem}.layout{display:grid;grid-template-columns:minmax(235px, .74fr) minmax(0,1.75fr);gap:1.16rem;align-items:start}.panel{background:var(--tile);border:1px solid var(--line);border-radius:1rem;padding:1.12rem;margin:0 0 1rem}.panel h2{font-size:1.3rem;margin:0 0 .45rem;letter-spacing:-.02em}.panel h3{font-size:1rem;margin:.8rem 0 .25rem}p{margin:.4rem 0 .85rem}.small{font-size:.88rem;color:var(--muted)}label{display:block;font-size:.91rem;font-weight:650;margin:.58rem 0 .2rem}select,input{width:100%;background:white;color:var(--ink);border:1px solid #748c8a;border-radius:.45rem;padding:.48rem .54rem;min-height:42px}button{border:1px solid var(--accent);border-radius:.5rem;background:var(--accent);color:white;min-height:44px;padding:.45rem .8rem;font-weight:650}.quiet{color:var(--accent);background:white}.locale{background:none;border-color:#93b0aa;color:white;min-width:54px}.row{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .65rem}.controls label{min-height:2.65rem}fieldset{border:0;padding:0;margin:0;min-inline-size:0}legend{padding:0;margin-top:1rem;font-weight:750}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.75rem 0}.kpi{background:#e8f3ef;border-radius:.6rem;padding:.6rem;min-width:0}.kpi span,.kpi strong{display:block;overflow-wrap:anywhere}.kpi span{font-size:.84rem;color:var(--muted)}.kpi strong{font-size:clamp(1rem,2.6vw,1.45rem);font-variant-numeric:tabular-nums}.bar{display:grid;grid-template-columns:minmax(83px,1fr) 2fr auto;gap:.5rem;align-items:center;margin:.5rem 0;font-size:.85rem}.bar .track{height:14px;background:#edfaf5;border-radius:4px;overflow:hidden;display:flex;align-items:center}.bar i{display:block;height:100%;background:#137a68;border-radius:4px}.bar i.neg{background:#b84834}.good{color:#006961}.bad{color:var(--neg)}.tablebox{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:right;padding:.45rem;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left}tr.selected{background:#e9f3ef}summary{cursor:pointer;font-weight:700}footer{border-top:1px solid var(--line);padding:1rem 0 2rem;color:var(--muted);font-size:.9rem}#error{color:var(--neg);margin:.5rem 0}:focus-visible{outline:3px solid #09826d;outline-offset:3px}
 @media(max-width:740px){.layout{grid-template-columns:minmax(0,1fr)}.identity{padding:.6rem 0}.hero{padding:1.45rem 0 1.8rem}.panel{padding:.9rem}}@media(max-width:365px){.wrap{width:calc(100% - 1rem)}.kpis{grid-template-columns:1fr 1fr}.controls label{min-height:3rem}}
-</style></head><body><header><div class="wrap"><div class="identity"><strong>Gabriel Santa Rosa · Applied AI Portfolio</strong><button id="lang" class="locale" type="button" aria-label="English">EN</button></div><div class="hero"><div class="kicker" data-t="kicker"></div><h1>Human Capital<br>Business Simulator</h1><p data-t="hero"></p><span class="tag" data-t="tag"></span></div></div></header>
+
+/* Gabriel Santa Rosa | Personal portfolio */
+body { font-family:"Segoe UI",system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+button, input, select, textarea { font-family:inherit; }
+body > header { background:#0c2038; color:#f5f8fa; border-bottom:2px solid #319187; }
+body > header a:not(.button) { color:#f5f8fa; text-underline-offset:.2em; }
+body > header a:not(.button):hover { color:#a1ebdc; }
+body > header :focus-visible { outline:3px solid #a1ebdc; outline-offset:3px; }
+body > header .gs-home { display:inline-flex; align-items:center; gap:.7rem; text-decoration:none; font-size:.95rem; font-weight:650; letter-spacing:0; line-height:1.25; }
+body > header .gs-seal { display:inline-grid; place-items:center; flex:none; width:38px; height:38px; padding:0; background:#0c2038; color:#a1ebdc; border:1px solid #319187; border-radius:8px; font-size:14px; font-weight:750; letter-spacing:.03em; }
+h1,h2 { text-wrap:balance; }
+@media(max-width:480px){body > header .gs-home{font-size:.86rem;gap:.5rem}}
+.threshold #minimum{color:#006961;font-weight:700;font-size:1.12rem;margin-block:1rem}.threshold select{max-width:10rem}
+</style></head><body><header><div class="wrap"><div class="identity"><a class="gs-home" href="https://gsasr.github.io/"><span class="gs-seal" aria-hidden="true">GS</span>Gabriel Santa Rosa</a><button id="lang" class="locale" type="button" aria-label="English">EN</button></div><div class="hero"><div class="kicker" data-t="kicker"></div><h1>Human Capital<br>Business Simulator</h1><p data-t="hero"></p><span class="tag" data-t="tag"></span></div></div></header>
 <main class="wrap"><noscript>Ative o JavaScript para executar o simulador. Enable JavaScript to run it.</noscript><div class="layout">
 <form class="panel" id="controls"><h2 data-t="inputs"></h2><p class="small" data-t="same"></p><label for="preset" data-t="lever"></label><select id="preset"></select><label for="market" data-t="market"></label><select id="market"></select><fieldset><legend data-t="common"></legend><div id="common" class="controls"></div></fieldset><fieldset><legend data-t="policy"></legend><div id="policy" class="controls"></div></fieldset><div class="row"><button type="submit" data-t="run"></button><button id="reset" type="button" class="quiet" data-t="reset"></button></div><div id="error" role="alert"></div></form>
 <div><section class="panel" aria-labelledby="overview"><h2 id="overview" data-t="summary"></h2><p class="small" id="comparison"></p><div class="kpis" id="kpis" aria-live="polite"></div><p id="interpretation"></p></section>
+<section class="panel threshold"><h2 id="goalTitle"></h2>
+<label for="goal" id="goalLabel"></label>
+<select id="goal"><option>90</option><option>95</option><option selected>98</option><option>99</option><option>100</option></select>
+<p id="minimum" role="status"></p><p id="gridHelp" class="small"></p></section>
 <section class="panel"><h2 data-t="drivers"></h2><p class="small" data-t="bridgeHelp"></p><div id="bridge"></div></section>
 <section class="panel"><h2 data-t="sensitivity"></h2><p class="small" data-t="sensHelp"></p><div class="tablebox" tabindex="0" role="region" id="sensRegion"><table id="sensitivity"></table></div></section>
 <details class="panel" id="timeline"><summary data-t="timeline"></summary><div class="tablebox" tabindex="0" role="region" id="monthRegion"><table id="monthly"></table></div><div class="row"><button id="export" type="button" class="quiet" data-t="csv"></button></div></details>
@@ -69,7 +86,20 @@ function bridge(base,plan) {
   const parts=[b.revenue-a.revenue,a.payroll-b.payroll,a.nonLabor-b.nonLabor,a.transition-b.transition];
   return {parts,delta:b.profit-a.profit};
 }
-if (typeof module !== 'undefined') module.exports={VERSION,COMPANY,BASE,PRESETS,MARKET,simulate,bridge};
+// Search a discrete grid. Compare service before rounding for display.
+function serviceThreshold(assumptions, policy, market, target) {
+  bounded({target}, 'target', 0, 100);
+  const baseline = simulate(assumptions, PRESETS.baseline, market).totals;
+  for (let gain = 0; gain <= 30; gain++) {
+    const t = simulate(assumptions, {...policy, productivity: gain}, market).totals;
+    const delta = t.profit - baseline.profit;
+    if (delta > 0.005 && t.served * 100 >= target * t.demand) {
+      return {gain, delta, coverage: t.coverage};
+    }
+  }
+  return null;
+}
+if (typeof module !== 'undefined') module.exports={VERSION,COMPANY,BASE,PRESETS,MARKET,simulate,bridge,serviceThreshold};
 </script><script>'use strict';
 const TEXT={
 pt:{
@@ -115,7 +145,21 @@ function init() {
 function table(id,heads,rows,active=-1){
  el(id).innerHTML='<thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr'+(i===active?' class="selected"':'')+'>'+row.map((v,j)=>j===0?'<th scope="row">'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
 }
+function renderThreshold() {
+ const pt=locale==='pt';
+ const hit=serviceThreshold(a,policy,condition,Number(el('goal').value));
+ el('goalTitle').textContent=pt?'Qual ganho de produtividade supera a base?':'What productivity gain beats the baseline?';
+ el('goalLabel').textContent=pt?'Atendimento mínimo em 12 meses (%)':'Minimum service over 12 months (%)';
+ el('minimum').textContent=hit
+   ? (pt?'Primeiro ganho viável de ':'First feasible gain of ')+hit.gain+'% · '+pct(hit.coverage)+(pt?' de atendimento · ':' served · ')+signed(hit.delta,cash)+(pt?' de resultado frente à base.':' in profit vs. baseline.')
+   : (pt?'Nenhum ganho testado cumpre a meta e melhora o resultado.':'No tested gain meets the target and raises profit.');
+ el('gridHelp').textContent=pt?
+ 'Varia apenas o ganho de produtividade do último plano simulado, de 0% a 30% em passos de 1 ponto percentual. O custo do programa fica fixo. A meta usa valores sem arredondamento. É um teste de premissas, sem alterar o plano.':
+ 'Only productivity varies in the last simulated plan, from 0% to 30% in one percentage point steps. Program cost stays fixed. The target uses unrounded service. This sensitivity test leaves the plan unchanged.';
+}
+el('goal').addEventListener('change',renderThreshold);
 function render(){
+ renderThreshold();
  const tr=TEXT[locale], base=simulate(a,PRESETS.baseline,condition), plan=simulate(a,policy,condition);
  results={base,plan};
  const b=base.totals,p=plan.totals,change=bridge(base,plan);
@@ -133,7 +177,7 @@ function read(group,keys){return Object.fromEntries(keys.map(([k])=>[k,el(group+
 el('preset').addEventListener('change',e=>{selected=e.target.value;policy={...PRESETS[selected]};makeFields('policy',keysP,policy);el('error').textContent='';el('controls').requestSubmit();});
 el('market').addEventListener('change',()=>el('controls').requestSubmit());
 el('controls').addEventListener('submit',e=>{e.preventDefault();try{const x=read('common',keysA),y=read('policy',keysP),key=el('market').value;simulate(x,y,key);a=x;policy=y;condition=key;el('error').textContent='';render();}catch{el('error').textContent=TEXT[locale].error;}});
-el('reset').addEventListener('click',()=>{selected='retention';condition='base';a={...BASE};policy={...PRESETS[selected]};el('error').textContent='';init();});
+el('reset').addEventListener('click',()=>{el('goal').value='98';selected='retention';condition='base';a={...BASE};policy={...PRESETS[selected]};el('error').textContent='';init();});
 el('lang').addEventListener('click',()=>{const f=el('controls');if(f.checkValidity())f.requestSubmit();locale=locale==='pt'?'en':'pt';el('error').textContent='';init();});
 el('export').addEventListener('click',()=>{
  const fields=Object.keys(results.plan.rows[0]);

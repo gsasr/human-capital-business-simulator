@@ -40,3 +40,9 @@ Illustrative scenarios only. No client data, applicant/employee scoring, market 
 
 
 [Demo no GitHub Pages / GitHub Pages demo](https://gsasr.github.io/human-capital-business-simulator/)
+
+### Meta de serviço / Service target
+
+Na última simulação, mantenha orçamento, contratações, retenção e mercado fixos. A busca varia somente o ganho de produtividade entre 0% e 30%, em passos de 1 ponto percentual. O primeiro valor que supera o resultado operacional de referência e atinge a meta anual sem arredondamento aparece em destaque. Uma faixa sem solução é um resultado válido. A simulação não estima o custo necessário para obter o ganho.
+
+The search holds budget, hiring, retention and market assumptions fixed. It reports the first productivity gain on a 0–30% grid (one percentage point steps) that raises operating profit relative to the baseline and meets the unrounded annual service target. This is a sensitivity check, not an estimate of the cost of achieving that gain.

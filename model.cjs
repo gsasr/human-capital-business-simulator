@@ -57,4 +57,17 @@ function bridge(base,plan) {
   const parts=[b.revenue-a.revenue,a.payroll-b.payroll,a.nonLabor-b.nonLabor,a.transition-b.transition];
   return {parts,delta:b.profit-a.profit};
 }
-if (typeof module !== 'undefined') module.exports={VERSION,COMPANY,BASE,PRESETS,MARKET,simulate,bridge};
+// Search a discrete grid. Compare service before rounding for display.
+function serviceThreshold(assumptions, policy, market, target) {
+  bounded({target}, 'target', 0, 100);
+  const baseline = simulate(assumptions, PRESETS.baseline, market).totals;
+  for (let gain = 0; gain <= 30; gain++) {
+    const t = simulate(assumptions, {...policy, productivity: gain}, market).totals;
+    const delta = t.profit - baseline.profit;
+    if (delta > 0.005 && t.served * 100 >= target * t.demand) {
+      return {gain, delta, coverage: t.coverage};
+    }
+  }
+  return null;
+}
+if (typeof module !== 'undefined') module.exports={VERSION,COMPANY,BASE,PRESETS,MARKET,simulate,bridge,serviceThreshold};

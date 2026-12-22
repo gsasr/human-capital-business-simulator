@@ -56,3 +56,21 @@ test('low attrition and low absence never produce negative people rates',()=>{
 test('invalid and non-finite inputs reject explicitly',()=>{
  for(const [a,p,m] of [[{...BASE,demand:NaN},PRESETS.baseline,'base'],[BASE,{...PRESETS.baseline,target:3.5},'base'],[BASE,PRESETS.baseline,'toString'],[BASE,{...PRESETS.baseline,program:-1},'base'],[{...BASE,attrition:'2.5'},PRESETS.baseline,'base']])assert.throws(()=>simulate(a,p,m),RangeError);
 });
+
+const {serviceThreshold}=require('./model.cjs');
+test('first profitable service target matches a full grid across plans and markets',()=>{
+ for(const market of Object.keys(MARKET)) for(const p of Object.values(PRESETS)){
+  const base=simulate(BASE,PRESETS.baseline,market).totals.profit;
+  const grid=Array.from({length:31},(_,gain)=>simulate(BASE,{...p,productivity:gain},market).totals);
+  for(const target of [90,95,98,99,100]){
+   const i=grid.findIndex(t=>t.coverage>=target/100 && t.profit-base>.005);
+   const result=serviceThreshold(BASE,p,market,target);
+   assert.equal(result?.gain??-1,i);
+   if(result) near(result.delta,grid[i].profit-base);
+  }
+ }
+});
+test('zero upside at saturation and invalid targets',()=>{
+ assert.equal(serviceThreshold({...BASE,demand:4000},PRESETS.baseline,'base',90),null);
+ for(const n of [-1,101,NaN])assert.throws(()=>serviceThreshold(BASE,PRESETS.retention,'base',n),RangeError);
+});

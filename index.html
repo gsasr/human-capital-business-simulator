@@ -15,6 +15,18 @@ body > header .gs-seal { display:inline-grid; place-items:center; flex:none; wid
 h1,h2 { text-wrap:balance; }
 @media(max-width:480px){body > header .gs-home{font-size:.86rem;gap:.5rem}}
 .threshold #minimum{color:#006961;font-weight:700;font-size:1.12rem;margin-block:1rem}.threshold select{max-width:10rem}
+
+.table-scroll-hint { color: #006961; font-size: .92rem; font-weight: 600; margin: .65rem 0 .3rem; }
+@media print { .table-scroll-hint { display: none; } }
+
+@media (max-width: 920px) {
+  .controls label { overflow-wrap: anywhere; hyphens: auto; }
+  summary { min-height: 44px; padding-block: .65rem; }
+}
+@media (min-width: 741px) and (max-width: 890px) {
+  .controls { grid-template-columns: minmax(0, 1fr); }
+  .controls label { min-height: 0; }
+}
 </style></head><body><header><div class="wrap"><div class="identity"><a class="gs-home" href="https://gsasr.github.io/"><span class="gs-seal" aria-hidden="true">GS</span>Gabriel Santa Rosa</a><button id="lang" class="locale" type="button" aria-label="English">EN</button></div><div class="hero"><div class="kicker" data-t="kicker"></div><h1>Human Capital<br>Business Simulator</h1><p data-t="hero"></p><span class="tag" data-t="tag"></span></div></div></header>
 <main class="wrap"><noscript>Ative o JavaScript para executar o simulador. Enable JavaScript to run it.</noscript><div class="layout">
 <form class="panel" id="controls"><h2 data-t="inputs"></h2><p class="small" data-t="same"></p><label for="preset" data-t="lever"></label><select id="preset"></select><label for="market" data-t="market"></label><select id="market"></select><fieldset><legend data-t="common"></legend><div id="common" class="controls"></div></fieldset><fieldset><legend data-t="policy"></legend><div id="policy" class="controls"></div></fieldset><div class="row"><button type="submit" data-t="run"></button><button id="reset" type="button" class="quiet" data-t="reset"></button></div><div id="error" role="alert"></div></form>
@@ -215,4 +227,52 @@ el('export').addEventListener('click',()=>{
  const link=document.createElement('a');link.href=url;link.download='aurora-cenarios.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 });
 init();
-</script></body></html>
+</script><script>
+/* P2.1 — local scroll affordance only. No network or storage. */
+(() => {
+  const regions = new Map();
+  const update = () => {
+    const english = document.documentElement.lang.startsWith('en');
+    for (const [region, hint] of regions) {
+      const message = english
+        ? 'Scroll the table horizontally to see more columns.'
+        : 'Deslize a tabela para os lados para ver mais colunas.';
+      if (hint.textContent !== message) hint.textContent = message;
+      hint.hidden = !(region.clientWidth && region.scrollWidth > region.clientWidth + 1);
+    }
+  };
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null;
+  const scan = () => {
+    for (const region of document.querySelectorAll('.tablebox, .table-wrap')) {
+      if (!regions.has(region)) {
+        const hint = document.createElement('p');
+        hint.className = 'table-scroll-hint';
+        hint.hidden = true;
+        region.before(hint);
+        regions.set(region, hint);
+        observer?.observe(region);
+      }
+    }
+    for (const [region, hint] of regions) {
+      if (!region.isConnected) {
+        observer?.unobserve(region);
+        hint.remove();
+        regions.delete(region);
+      }
+    }
+    update();
+  };
+  let frame;
+  const queue = () => {
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; scan(); });
+  };
+  new MutationObserver(entries => {
+    if (entries.some(e => !e.target.closest?.('.table-scroll-hint'))) queue();
+  }).observe(document.body, {childList:true, subtree:true});
+  window.addEventListener('resize', queue);
+  document.addEventListener('toggle', queue, true);
+  document.fonts?.ready.then(queue);
+  scan();
+})();
+</script>
+</body></html>
